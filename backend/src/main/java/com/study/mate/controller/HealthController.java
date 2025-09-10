@@ -1,5 +1,9 @@
 package com.study.mate.controller;
 
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletResponse;
+import org.apache.catalina.filters.ExpiresFilter;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,11 +25,21 @@ public class HealthController {
     }
 
     @GetMapping("/")
-    public Map<String, Object> root() {
+    public Map<String, Object> root(HttpServletResponse res) {
         Map<String, Object> response = new HashMap<>();
         response.put("message", "AI Study Mate API Server");
         response.put("status", "running");
         response.put("timestamp", LocalDateTime.now());
+
+        // 클라이언트에게 쿠키를 전송하는 법 - 쿠키는 서버에서 생성해서 응답메시지에 포함해서 보내야함
+        Cookie cookie = new Cookie("choco-cookie", "delicious");
+        // cookie.setDomain("http://localhost");
+        cookie.setPath("/"); // 이 쿠키를 어떤 요청에서 사용할지,
+        cookie.setMaxAge(30); // 초 단위 설정
+        // cookie.setHttpOnly(); // https 가 강제됨 - 개발 단계에서는 설정x, 배포시 설정
+
+        res.addCookie(cookie);
+
         return response;
     }
 }
