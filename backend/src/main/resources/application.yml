@@ -10,3 +10,8 @@ jwt:
   access-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION}
   refresh-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION}
 # OAuth2, cookie 설정은 프로파일별 파일에서 관리
+
+sns:
+  appKey: ${KAKAO_CLIENT_ID}
+  redirect: http://localhost:9005/login/oauth2/code/kakao
+  clientSecret: ANuHGZdMWeT6W4j78JpXVOd3KsK6Otdd
